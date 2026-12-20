@@ -1,0 +1,94 @@
+.studio{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,30px);scroll-margin-top:104px;min-width:0;color:var(--ink);box-shadow:0 8px 28px #051e3c07}
+.studio h2{font:700 clamp(25px,3vw,36px)/1.17 var(--font-playfair),Georgia,serif;margin:8px 0 12px}
+.studio h3{font-weight:750;font-size:18px;margin:4px 0}
+.studio p{color:var(--copy);line-height:1.55}
+.studio .text-brand{color:var(--brand)}
+.studio button,.choices a,.buddy-toggle,.lift{cursor:pointer}
+.eyebrow{font-size:12px;color:var(--brand);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.choices button,.choices a,.studio-btn{border:1px solid var(--line);border-radius:99px;padding:9px 14px;background:var(--panel);font-size:14px;font-weight:650;color:var(--brand)}
+.choices [aria-pressed=true],.studio-btn,.choices a:hover{background:var(--action);color:var(--on-action)}
+.studio-btn:disabled{opacity:.75;cursor:wait}
+.jobs{display:flex;justify-content:space-between;font-size:13px;font-weight:600;position:relative;margin:24px 0}
+.jobs:before{content:"";position:absolute;top:12px;left:8%;right:8%;height:2px;background:var(--line)}
+.jobs li{position:relative;text-align:center}
+.jobs svg{background:var(--panel);margin:0 auto 6px;outline:4px solid var(--panel)}
+.spin-job{animation:spinjob 1s linear infinite}
+@keyframes spinjob{to{transform:rotate(360deg)}}
+.diagram{background:#091e35;border-radius:18px;width:100%;max-width:700px;margin:20px auto}
+.diagram text{fill:#f5fcff;font-size:16px}
+.flowline{animation:flowline 1.5s linear infinite}
+@keyframes flowline{to{stroke-dashoffset:-48}}
+.job-packet{animation:packet 2.6s infinite linear}
+@keyframes packet{0%{offset-distance:0%}100%{offset-distance:100%}}
+.pulse-point,.frame-ball{animation:point 2.4s infinite}
+@keyframes point{0%,100%{opacity:.3}30%,55%{opacity:1}}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(145deg,#12243d,#163850);border-radius:16px;overflow:hidden;margin-top:14px}
+.shelf button{position:relative;color:#ffda85;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 12px;border-bottom:7px ridge #ac7346;box-shadow:inset 0 12px 18px #0003;min-width:0}
+.shelf button span{color:white;font-size:clamp(11px,2vw,14px);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.shelf [aria-pressed=true],.shelf button:hover{background:radial-gradient(ellipse at top,#a4682f,#10213a 85%)}
+.glint{position:absolute;left:calc(50% + 11px);top:8px;color:#fff;opacity:0}
+.shelf button:is(:hover,:focus-visible,[aria-pressed=true]) .glint,.selected .award-shine{animation:shine 1.3s ease-in-out infinite}
+@keyframes shine{0%,100%{opacity:0;transform:scale(.35) rotate(-20deg)}50%{opacity:1;transform:scale(1) rotate(15deg)}}
+.contact-flip{perspective:1000px;display:block;width:100%;max-width:465px;height:245px;margin:16px auto;text-align:left}
+.flip-inner{display:block;position:relative;transform-style:preserve-3d;height:100%;transition:transform .7s}
+.contact-flip[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
+.card-side{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;background:radial-gradient(ellipse at top right,#086a8d,#0b2242 75%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px;color:white;font-size:14px;box-shadow:0 10px 18px #0002}
+.card-side strong{font-size:clamp(19px,4vw,25px);font-family:var(--font-playfair),Georgia,serif}
+.card-back{transform:rotateY(180deg);align-items:center;gap:4px}
+.skyline{position:relative;background:linear-gradient(#c3e6ff,#ffebcb);--windows:#c3e3ec;--city:#285270;--sun:#ffc24c;overflow:hidden}
+.skyline svg{width:100%;min-width:680px;position:relative;left:50%;transform:translateX(-50%)}
+.skyline span{position:absolute;top:6px;left:5%;font-size:12px;color:#173b59;font-weight:bold}
+.stars{opacity:0}
+.dark .skyline{background:linear-gradient(#061226,#264473);--city:#09172d;--windows:#ffcc70;--sun:#eef7ff}
+.dark .skyline span{color:white}
+.dark .stars{opacity:1;animation:point 5s infinite}
+#engineering-lab video{transition:filter .65s;filter:brightness(1.12) saturate(.93) sepia(.08)}
+.dark #engineering-lab video{filter:brightness(.81) contrast(1.15) saturate(1.45);box-shadow:0 0 35px #158fff44}
+#engineering-lab .lab-sky{position:absolute;inset:0;border-radius:16px;pointer-events:none;background:linear-gradient(137deg,#ffecb344,transparent 55%);mix-blend-mode:screen}
+.dark #engineering-lab .lab-sky{background:radial-gradient(circle at 85% 70%,#b535ff66,transparent 24%),radial-gradient(circle at 42% 15%,#15ccff55,transparent 28%);animation:glow-lab 3s ease infinite alternate}
+@keyframes glow-lab{to{opacity:.42}}
+.mascot{display:block;width:48px;height:64px;position:relative}
+.mascot>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mascot:not(.work) .souvenir{display:none}
+.walker{position:fixed;z-index:35;bottom:4px;left:0;pointer-events:none;animation:patrol 16s linear infinite alternate;filter:drop-shadow(0 2px 2px #0003)}
+.walker.waiting{animation-play-state:paused}
+@keyframes patrol{from{transform:translateX(14px)}to{transform:translateX(calc(100vw - 130px))}}
+.walking :is(.legA,.legB){transform-box:fill-box;transform-origin:top;animation:stride .42s ease-in-out infinite alternate}
+.walking .legB{animation-direction:alternate-reverse}
+@keyframes stride{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+.walking .mascot{animation:bob .42s infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.hello-arm{transform-origin:76% 62%;animation:wave-arm .55s ease-in-out infinite alternate}
+@keyframes wave-arm{from{transform:rotate(-20deg)}to{transform:rotate(12deg)}}
+.work .souvenir{animation:typing .48s infinite alternate}
+@keyframes typing{to{transform:translateY(2px)}}
+.buddy-toggle{position:fixed;bottom:6px;right:8px;background:var(--panel);color:var(--copy);border:1px solid var(--line);border-radius:20px;font-size:11px;padding:5px 8px;z-index:37}
+.lift{position:fixed;right:12px;bottom:44px;z-index:36;border-radius:99px;display:flex;align-items:center;background:var(--action);color:var(--on-action);padding:8px;box-shadow:0 5px 14px #0003}
+.lift .mascot{position:absolute;bottom:74%;left:5px;display:none}
+.lift:hover .mascot,.lift.launch .mascot{display:block}
+.lift>svg:first-of-type{transform:rotate(-45deg)}
+.lift.launch{animation:liftoff 1s ease-in forwards}
+.lift.launch:after{content:"";position:absolute;top:99%;left:16px;background:linear-gradient(#ffbc43,transparent);width:14px;height:60px}
+@keyframes liftoff{to{transform:translateY(-115vh)}}
+.delivery{background:var(--tint);padding:14px;border-radius:18px;display:flex;align-items:center;gap:14px}
+.delivery .mascot{animation:arrive .95s ease-out}
+@keyframes arrive{from{transform:translateX(-65px)}}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:0;width:6px;height:11px;background:var(--party);animation:confetti 1.7s ease-in both}
+@keyframes confetti{from{transform:translateY(-15px)}to{transform:translateY(290px) rotate(620deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.walker,.buddy-toggle{display:none}.studio *,.skyline *,.confetti i,.lift,.delivery *,.lab-sky,.mascot *{transition:none!important;animation:none!important}.confetti{display:none}}
+.buddy-strip{position:fixed;inset:auto 0 0;height:56px;pointer-events:none;z-index:34;background:linear-gradient(transparent,var(--paper) 93%)}
+html{scroll-padding-bottom:72px}
+body:has(.buddy-strip) footer{padding-bottom:84px}
+@media(max-width:600px){
+ .buddy-strip{background:var(--panel);border-top:1px solid var(--line);height:52px}
+ .walker{bottom:1px}
+ .buddy-toggle{bottom:10px;right:56px}
+ .lift{right:6px;bottom:5px;padding:7px 5px}
+ .lift>svg:last-child{display:none}
+ .lift .mascot{left:-4px}
+ @keyframes patrol{from{transform:translateX(10px)}to{transform:translateX(calc(100vw - 174px))}}
+}
+@media(prefers-reduced-motion:reduce){.buddy-strip{display:none}}
+@media(max-width:600px){.walker .mascot{width:38px;height:50px}.studio{padding:14px}.job-packet{r:7px}}

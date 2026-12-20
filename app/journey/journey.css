@@ -1,0 +1,26 @@
+.stairs{position:relative;margin:38px auto 0;--foot:66px;--run:clamp(10px,4vw,46px)}
+.stairs li{margin-left:calc(var(--foot) + 6px + var(--rise)*var(--run));position:relative;border-radius:14px 14px 14px 0;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 0 var(--line);margin-bottom:14px;scroll-margin-top:100px}
+.stairs .ledge{position:absolute;top:65px;right:100%;width:calc(var(--foot) + 5px);height:9px;border-radius:5px 0 0 5px;background:var(--line);box-shadow:inset 0 -3px #1234}
+.stairs .selected{border-color:var(--brand);box-shadow:0 4px var(--brand);background:linear-gradient(110deg,var(--tint),var(--panel))}
+.selected .ledge{background:var(--brand)}
+.stairs button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:10px 16px;min-height:78px;cursor:pointer;border-radius:12px;scroll-margin:96px}
+.stairs small{display:block;font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.04em}
+.stairs strong{display:block;font-size:clamp(16px,2vw,21px);line-height:1.25;margin-top:4px}
+.stairs button svg{color:var(--brand);flex-shrink:0;transition:transform .2s}
+.stairs .selected button svg{transform:rotate(180deg)}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.step-body>div{overflow:hidden}
+.selected .step-body{grid-template-rows:1fr}
+.step-body p{padding:0 16px 18px;line-height:1.6;color:var(--copy);font-size:15px}
+.traveler{position:absolute;top:0;left:0;width:var(--foot);aspect-ratio:80/106;pointer-events:none;z-index:2;transition:transform .44s ease-in-out}
+.traveler svg{overflow:visible;transform-origin:50% 100%}
+.jumping svg{animation:hop .48s both}
+.jumping .armA,.jumping .armB,.jumping .legA,.jumping .legB{transform-box:fill-box;transform-origin:top center;animation:bend .48s}
+.jumping .armB,.jumping .legB{--angle:-36deg}
+@keyframes bend{50%{transform:rotate(var(--angle,38deg))}}
+@keyframes hop{0%,100%{transform:none}10%{transform:scale(1.08,.9)}48%{transform:translateY(-52px) rotate(7deg)}87%{transform:scale(1.09,.88)}}
+@media(max-width:550px){.stairs{--foot:55px;--run:2.6vw}.stairs button{padding:10px 12px}.step-body p{padding:0 12px 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.stairs *{transition:none!important;animation:none!important}}
+
+.souvenir{transform-origin:40px 71px;animation:show-prop .38s ease-out}
+@keyframes show-prop{from{transform:translateY(6px) scale(.8)}60%{transform:translateY(-3px) scale(1.08)}to{transform:none}}

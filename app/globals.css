@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 220 33% 98%;
+  --foreground: 224 71% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 71% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 71% 4%;
+  --primary: 199 96% 31%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 221 45% 41%;
+  --secondary-foreground: 224 71% 4%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 190 95% 70%;
+  --accent-foreground: 224 71% 4%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 20% 98%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 190 95% 70%;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 222 47% 4%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 6%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 6%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 190 95% 70%;
+  --primary-foreground: 222 47% 4%;
+  --secondary: 221 45% 41%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 12%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 190 95% 70%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 190 95% 70%;
+}
+
+@theme inline {
+  --font-playfair: 'Playfair Display', 'Playfair Display Fallback';
+  --font-inter: 'Inter', 'Inter Fallback';
+  --font-poppins: 'Poppins', 'Poppins Fallback';
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+:root {
+  --paper:#f5f8fc; --panel:#fff; --ink:#10243e; --copy:#374d66;
+  --brand:#005b86; --line:#c7d6e4; --tint:#e5f1fb;
+  --action:#103d65; --on-action:#fff; --end:#263e84;
+}
+.dark {
+  --paper:#081323; --panel:#101f35; --ink:#f7fbff; --copy:#c1d1e5;
+  --brand:#70e1ff; --line:#344961; --tint:#16304b;
+  --action:#95e6ff; --on-action:#071b30; --end:#f0f9ff;
+}
+@theme inline {
+  --color-paper:var(--paper); --color-panel:var(--panel);
+  --color-ink:var(--ink); --color-copy:var(--copy);
+  --color-brand:var(--brand); --color-line:var(--line);
+  --color-tint:var(--tint); --color-action:var(--action);
+  --color-label:var(--on-action); --color-end:var(--end);
+}
+body {background:var(--paper);color:var(--ink)}
+nav .nav-surface {background:var(--panel);box-shadow:0 5px 22px #001a3812}
+nav button {cursor:pointer}
+main input, main textarea {color:var(--ink);border-color:var(--copy)}
+main input::placeholder,main textarea::placeholder {color:var(--copy);opacity:1}
+:focus-visible {outline:3px solid var(--brand);outline-offset:4px}
+html:not(.dark) main canvas {opacity:.2}
+main [class~="rounded-none"] {border-radius: 14px}
+main [class~="text-[9px]"],main [class~="text-[10px]"] {font-size:.75rem}
+::selection {background:var(--brand);color:var(--paper)}
